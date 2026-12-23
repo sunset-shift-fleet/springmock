@@ -43,9 +43,9 @@ public class DoubleRegistryParser {
 				extractDoubleDefinitions(spyDefinitionFactory, annotatedClasses, annotatedFields.stream().filter(isAutowiredSpy())));
 	}
 
-	private Set<DoubleDefinition> extractDoubleDefinitions(DoubleDefinitionFactory doubleDefinitionFactory, Collection<Class<?>> annotatedClasses, Stream<Field> annotatedFields) {
+	private Set<DoubleDefinition> extractDoubleDefinitions(DoubleDefinitionFactory<?> doubleDefinitionFactory, Collection<Class<?>> annotatedClasses, Stream<Field> annotatedFields) {
 		return Stream
-				.concat(
+				.<DoubleDefinition>concat(
 						annotatedClasses.stream().map(doubleDefinitionFactory::createDoubleDefinitions).flatMap(Collection::stream),
 						annotatedFields.map(doubleDefinitionFactory::createDoubleDefinition))
 				.collect(toSet());
