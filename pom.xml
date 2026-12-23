@@ -291,7 +291,7 @@
 					<artifactId>maven-surefire-plugin</artifactId>
 					<configuration>
 						<!-- Mockito 1.x (cglib, Objenesis) and Groovy 2.4 reflect into java.lang and java.util -->
-						<argLine>--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED</argLine>
+						<argLine>@{argLine} --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED</argLine>
 					</configuration>
 				</plugin>
 				<plugin>
